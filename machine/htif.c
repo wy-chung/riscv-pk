@@ -12,7 +12,7 @@ volatile uint64_t tohost __attribute__((section(".htif")));
 volatile uint64_t fromhost __attribute__((section(".htif")));
 volatile int htif_console_buf;
 static spinlock_t htif_lock = SPINLOCK_INIT;
-uintptr_t htif;
+uintptr_t htif;	//w Host-Target Interface
 
 #define TOHOST(base_int)	(uint64_t *)(base_int + TOHOST_OFFSET)
 #define FROMHOST(base_int)	(uint64_t *)(base_int + FROMHOST_OFFSET)
@@ -142,6 +142,7 @@ static void htif_done(const struct fdt_scan_node *node, void *extra)
   htif = 1;
 }
 
+//w Host-Target Interface
 void query_htif(uintptr_t fdt)
 {
   struct fdt_cb cb;

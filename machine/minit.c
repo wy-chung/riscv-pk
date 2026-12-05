@@ -115,6 +115,7 @@ static void fp_init()
 #endif
 }
 
+//w Hart-Local Storage Initialization
 hls_t* hls_init(uintptr_t id)
 {
   hls_t* hls = OTHER_HLS(id);

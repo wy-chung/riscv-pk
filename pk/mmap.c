@@ -541,6 +541,10 @@ void populate_mapping(const void* start, size_t size, int prot)
   }
 }
 
+#ifdef WYC
+#define MEM_START 0x8000_0000	// defined in build/Makefile
+#endif
+
 static void init_early_alloc()
 {
   // PA space must fit within half of VA space
@@ -571,7 +575,7 @@ uintptr_t pk_vm_init()
   uintptr_t kernel_stack_top = __page_alloc_assert() + RISCV_PGSIZE;
 
   // relocate
-  kva2pa_offset = KVA_START - MEM_START;
+  kva2pa_offset = KVA_START - MEM_START; //w 0
   page_freelist_storage = (void*)pa2kva(page_freelist_storage);
   root_page_table = (void*)pa2kva(root_page_table);
 

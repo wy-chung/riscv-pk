@@ -44,9 +44,9 @@
 typedef struct {
   uint8_t  e_ident[16];
   uint16_t e_type;
-  uint16_t e_machine;
+  uint16_t e_machine; //w 243
   uint32_t e_version;
-  uint32_t e_entry;
+  uint32_t e_entry; //w program start address
   uint32_t e_phoff;
   uint32_t e_shoff;
   uint32_t e_flags;
@@ -56,7 +56,7 @@ typedef struct {
   uint16_t e_shentsize;
   uint16_t e_shnum;
   uint16_t e_shstrndx;
-} Elf32_Ehdr;
+} Elf32_Ehdr; //w ELF Header
 
 typedef struct {
   uint32_t sh_name;
@@ -69,7 +69,7 @@ typedef struct {
   uint32_t sh_info;
   uint32_t sh_addralign;
   uint32_t sh_entsize;
-} Elf32_Shdr;
+} Elf32_Shdr; //w ELF Section Header for linking and debugging, not used by pk
 
 typedef struct
 {
@@ -81,7 +81,7 @@ typedef struct
   uint32_t p_memsz;
   uint32_t p_flags;
   uint32_t p_align;
-} Elf32_Phdr;
+} Elf32_Phdr; //w ELF Program Header
 
 typedef struct
 {
@@ -91,7 +91,7 @@ typedef struct
   uint8_t  st_info;
   uint8_t  st_other;
   uint16_t st_shndx;
-} Elf32_Sym;
+} Elf32_Sym; //w ELF Symbol Table Entry, ignored by pk
 
 typedef struct {
   uint8_t  e_ident[16];
