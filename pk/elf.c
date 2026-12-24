@@ -30,11 +30,15 @@ void load_elf(const char* fn, elf_info* info)
   if (IS_ERR_VALUE(file))
     goto fail;
 
-  Elf_Ehdr eh;
+#if __riscv_xlen == 64
+  Elf64_Ehdr eh;
+#else
+  Elf32_Ehdr eh;
+#endif
   ssize_t ehdr_size = file_pread(file, &eh, sizeof(eh), 0);
-  if (ehdr_size < (ssize_t)sizeof(eh) ||
-      !(eh.e_ident[0] == '\177' && eh.e_ident[1] == 'E' &&
-        eh.e_ident[2] == 'L'    && eh.e_ident[3] == 'F'))
+  if (ehdr_size < (ssize_t)sizeof(eh) || !IS_ELF(eh))
+  //w    !(eh.e_ident[0] == '\177' && eh.e_ident[1] == 'E' &&
+  //w      eh.e_ident[2] == 'L'    && eh.e_ident[3] == 'F'))
     goto fail;
 
 #if __riscv_xlen == 64

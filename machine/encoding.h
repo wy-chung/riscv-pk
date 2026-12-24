@@ -49,11 +49,11 @@
 #define MSTATUSH_MDT        0x00000400
 
 #define SSTATUS_UIE         0x00000001
-#define SSTATUS_SIE         0x00000002
+#define SSTATUS_SIE         0x00000002 //w Supervisor Interrupt Enable
 #define SSTATUS_UPIE        0x00000010
-#define SSTATUS_SPIE        0x00000020
+#define SSTATUS_SPIE        0x00000020 //w Supervisor Previous Interrupt Enable
 #define SSTATUS_UBE         0x00000040
-#define SSTATUS_SPP         0x00000100
+#define SSTATUS_SPP         0x00000100 //w Supervisor Previous Privilege, tells the sret instruction which privilege mode to return to
 #define SSTATUS_VS          0x00000600
 #define SSTATUS_FS          0x00006000
 #define SSTATUS_XS          0x00018000
@@ -260,10 +260,10 @@
 #define HSTATEENH_SSTATEEN  0x80000000
 
 #define SENVCFG_FIOM  0x00000001
-#define SENVCFG_LPE   0x00000004
-#define SENVCFG_SSE   0x00000008
-#define SENVCFG_CBIE  0x00000030
-#define SENVCFG_CBCFE 0x00000040
+#define SENVCFG_LPE   0x00000004 //w landing pad
+#define SENVCFG_SSE   0x00000008 //w shadow stack
+#define SENVCFG_CBIE  0x00000030 //w Cache Block Invalidate Enable
+#define SENVCFG_CBCFE 0x00000040 //w Cache Block Clean and Flush Enable
 #define SENVCFG_CBZE  0x00000080
 
 #define SSTATEEN0_CS   0x00000001

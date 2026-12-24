@@ -13,8 +13,8 @@
 
 elf_info current;
 long disabled_hart_mask;
-static bool zicfilp_enabled;
-static bool zicfiss_enabled;
+static bool zicfilp_enabled; //w Landing Pad
+static bool zicfiss_enabled; //w shadow stack
 
 static void help()
 {
@@ -99,7 +99,7 @@ static size_t parse_args(arg_buf* args)
 static void init_tf(trapframe_t* tf, long pc, long sp)
 {
   memset(tf, 0, sizeof(*tf));
-  tf->status = (read_csr(sstatus) &~ SSTATUS_SPP &~ SSTATUS_SIE) | SSTATUS_SPIE;
+  tf->status = (read_csr(sstatus) & ~SSTATUS_SPP & ~SSTATUS_SIE) | SSTATUS_SPIE;
   tf->gpr[2] = sp;
   tf->epc = pc;
 }
@@ -108,13 +108,15 @@ static void run_loaded_program(size_t argc, char** argv, uintptr_t kstack_top)
 {
   size_t mem_pages = mem_size >> RISCV_PGSHIFT;
   size_t stack_size = MIN(mem_pages >> 5, 2048) * RISCV_PGSIZE;
-  size_t stack_bottom = __do_mmap(current.mmap_max - stack_size, stack_size, PROT_READ|PROT_WRITE|PROT_EXEC, MAP_PRIVATE|MAP_ANONYMOUS|MAP_FIXED, 0, 0);
+  size_t stack_bottom = __do_mmap(current.mmap_max - stack_size, stack_size,
+    PROT_READ|PROT_WRITE|PROT_EXEC, MAP_PRIVATE|MAP_ANONYMOUS|MAP_FIXED, 0, 0);
   kassert(stack_bottom != (uintptr_t)-1);
   current.stack_top = stack_bottom + stack_size;
 
   if (zicfiss_enabled) {
     size_t shadow_stack_size = MAX(RISCV_PGSIZE, stack_size >> 5);
-    size_t shadow_stack_bottom = __do_mmap(stack_bottom - shadow_stack_size, shadow_stack_size, PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_FIXED, 0, 0);
+    size_t shadow_stack_bottom = __do_mmap(stack_bottom - shadow_stack_size, shadow_stack_size,
+      PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_FIXED, 0, 0);
     kassert(shadow_stack_bottom != (uintptr_t)-1);
     size_t shadow_stack_top = shadow_stack_bottom + shadow_stack_size;
 
@@ -205,7 +207,7 @@ static void run_loaded_program(size_t argc, char** argv, uintptr_t kstack_top)
   write_csr(sscratch, kstack_top);
   if (zicfilp_enabled)
     set_csr(senvcfg, SENVCFG_LPE);
-  start_user(&tf);
+  start_user(&tf); //w defined in pk/entry.S
 }
 
 void rest_of_boot_loader(uintptr_t kstack_top);
@@ -227,6 +229,7 @@ void rest_of_boot_loader_2(uintptr_t kstack_top)
   if (!argc)
     panic("tell me what ELF to load!");
 
+  printk("my pk 0\n"); //w
   // load program named by argv[0]
   static long phdrs[128]; // avoid large stack allocation
   current.phdr = (uintptr_t)phdrs;

@@ -9,8 +9,8 @@
   ((hdr).e_ident[0] == 0x7f && (hdr).e_ident[1] == 'E' && \
    (hdr).e_ident[2] == 'L'  && (hdr).e_ident[3] == 'F')
 
-#define IS_ELF32(hdr) (IS_ELF(hdr) && (hdr).e_ident[4] == 1)
-#define IS_ELF64(hdr) (IS_ELF(hdr) && (hdr).e_ident[4] == 2)
+#define IS_ELF32(hdr) (/*IS_ELF(hdr) && */(hdr).e_ident[4] == 1)
+#define IS_ELF64(hdr) (/*IS_ELF(hdr) && */(hdr).e_ident[4] == 2)
 
 #if __riscv_xlen == 64
 # define Elf_Ehdr Elf64_Ehdr
@@ -21,7 +21,7 @@
 #endif
 
 #define ET_EXEC 2
-#define ET_DYN 3
+#define ET_DYN 3 //w for shared Libraries or Position-Independent Executables (PIE)
 
 #define EF_RISCV_RVC 1
 
